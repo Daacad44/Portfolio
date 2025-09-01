@@ -1,0 +1,54 @@
+Create a professional portfolio website named Daacad.
+The website must have a modern, elegant design with smooth animations, responsive layout, and both Dark Mode and Light Mode toggle options.
+
+🔹 Home Page (at least 10 sections), structured as follows:
+
+Hero Section → Display my professional picture at the top with my name (Daacad), title (Full-Stack Developer & Designer), and a short introduction tagline.
+
+About Me → Biography including my expertise in Web Design, Mobile App Design, UI/UX Design, Graphic Design, Video Editing, Content Writing, and CV Writing. Highlight my passion for creating functional and creative digital solutions.
+
+Skills & Technologies → Showcase programming languages and tools I master:
+
+Frontend: HTML, CSS, JavaScript, React.js, Next.js, Tailwind CSS.
+
+Backend: Node.js, Express.js, PHP, Python, Django.
+
+Databases: MySQL, PostgreSQL, MongoDB.
+
+Other Tools: Git/GitHub, Figma, Adobe Creative Suite, WordPress.
+
+Services → List of services offered: Web Development, Mobile App Development, UI/UX Design, Graphic & Video Editing, Content & CV Writing, IT Consultancy.
+
+Projects Section → Must allow uploading and displaying projects with live preview buttons so visitors can test each project.
+
+Portfolio Gallery → Interactive gallery to visually showcase works with smooth animations.
+
+Testimonials → Client reviews carousel.
+
+Achievements / Stats → Animated counters showing: Projects Completed, Clients Served, Years of Experience, Certifications.
+
+Blog / Articles → Space for latest articles or professional insights.
+
+Contact Section → Show my contact details clearly:
+
+Phone: +252612599355 / +252688092906
+
+Email: daacaddeveloper@gmail.com
+
+Simple contact form for direct messages.
+
+Footer → Contain all social links, copyright info, and quick navigation links.
+
+🔹 General Requirements:
+
+Professional and elegant styling with smooth animations.
+
+Fully responsive across all devices (desktop, tablet, mobile).
+
+Dark Mode and Light Mode toggle.
+
+User-friendly project showcase section with live demos.
+
+Minimal yet creative UI/UX aligned with global portfolio standards.
+
+Build this as a complete, functional, and professional portfolio website with real structure and sample content
