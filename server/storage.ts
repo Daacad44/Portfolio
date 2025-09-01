@@ -1,0 +1,231 @@
+import { type User, type InsertUser, type Project, type InsertProject, type Contact, type InsertContact, type BlogPost, type InsertBlogPost } from "@shared/schema";
+import { randomUUID } from "crypto";
+
+export interface IStorage {
+  getUser(id: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(user: InsertUser): Promise<User>;
+  
+  getProjects(): Promise<Project[]>;
+  getFeaturedProjects(): Promise<Project[]>;
+  getProject(id: string): Promise<Project | undefined>;
+  createProject(project: InsertProject): Promise<Project>;
+  updateProject(id: string, project: Partial<InsertProject>): Promise<Project | undefined>;
+  deleteProject(id: string): Promise<boolean>;
+  
+  createContact(contact: InsertContact): Promise<Contact>;
+  getContacts(): Promise<Contact[]>;
+  
+  getBlogPosts(): Promise<BlogPost[]>;
+  getPublishedBlogPosts(): Promise<BlogPost[]>;
+  getBlogPost(id: string): Promise<BlogPost | undefined>;
+  createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
+}
+
+export class MemStorage implements IStorage {
+  private users: Map<string, User>;
+  private projects: Map<string, Project>;
+  private contacts: Map<string, Contact>;
+  private blogPosts: Map<string, BlogPost>;
+
+  constructor() {
+    this.users = new Map();
+    this.projects = new Map();
+    this.contacts = new Map();
+    this.blogPosts = new Map();
+    
+    // Initialize with sample data
+    this.initializeSampleData();
+  }
+
+  private initializeSampleData() {
+    // Sample projects
+    const sampleProjects: Project[] = [
+      {
+        id: "1",
+        title: "E-Commerce Platform",
+        description: "Modern e-commerce solution with React, Node.js, and PostgreSQL featuring user authentication, payment integration, and admin dashboard.",
+        image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+        technologies: ["React", "Node.js", "PostgreSQL", "Stripe", "Tailwind CSS"],
+        liveUrl: "https://ecommerce-demo.example.com",
+        githubUrl: "https://github.com/daacad/ecommerce-platform",
+        category: "Web Development",
+        featured: true,
+        createdAt: new Date(),
+      },
+      {
+        id: "2",
+        title: "Fitness Mobile App",
+        description: "Cross-platform fitness tracking app with social features, workout plans, and progress tracking.",
+        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+        technologies: ["React Native", "Firebase", "Redux", "TypeScript"],
+        liveUrl: "https://fitness-app-demo.example.com",
+        githubUrl: "https://github.com/daacad/fitness-mobile-app",
+        category: "Mobile Development",
+        featured: true,
+        createdAt: new Date(),
+      },
+      {
+        id: "3",
+        title: "Analytics Dashboard",
+        description: "Real-time analytics dashboard with data visualization, reporting, and user management features.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+        technologies: ["Vue.js", "D3.js", "Python", "FastAPI", "PostgreSQL"],
+        liveUrl: "https://analytics-dashboard-demo.example.com",
+        githubUrl: "https://github.com/daacad/analytics-dashboard",
+        category: "Web Development",
+        featured: true,
+        createdAt: new Date(),
+      },
+    ];
+
+    sampleProjects.forEach(project => {
+      this.projects.set(project.id, project);
+    });
+
+    // Sample blog posts
+    const sampleBlogPosts: BlogPost[] = [
+      {
+        id: "1",
+        title: "The Future of React: What's Coming in 2024",
+        content: "Exploring the latest React features and how they're shaping the future of web development...",
+        excerpt: "Exploring the latest React features and how they're shaping the future of web development...",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
+        category: "Development",
+        published: true,
+        createdAt: new Date("2024-01-15"),
+      },
+      {
+        id: "2",
+        title: "UX Design Principles That Actually Matter",
+        content: "A deep dive into the fundamental UX principles that create meaningful user experiences...",
+        excerpt: "A deep dive into the fundamental UX principles that create meaningful user experiences...",
+        image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
+        category: "Design",
+        published: true,
+        createdAt: new Date("2024-01-10"),
+      },
+      {
+        id: "3",
+        title: "Building Cross-Platform Apps with React Native",
+        content: "Best practices and tips for creating high-performance mobile applications...",
+        excerpt: "Best practices and tips for creating high-performance mobile applications...",
+        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=300",
+        category: "Mobile",
+        published: true,
+        createdAt: new Date("2024-01-05"),
+      },
+    ];
+
+    sampleBlogPosts.forEach(post => {
+      this.blogPosts.set(post.id, post);
+    });
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.username === username,
+    );
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const id = randomUUID();
+    const user: User = { ...insertUser, id };
+    this.users.set(id, user);
+    return user;
+  }
+
+  async getProjects(): Promise<Project[]> {
+    return Array.from(this.projects.values()).sort((a, b) => 
+      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getFeaturedProjects(): Promise<Project[]> {
+    return Array.from(this.projects.values())
+      .filter(project => project.featured)
+      .sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+  }
+
+  async getProject(id: string): Promise<Project | undefined> {
+    return this.projects.get(id);
+  }
+
+  async createProject(insertProject: InsertProject): Promise<Project> {
+    const id = randomUUID();
+    const project: Project = { 
+      ...insertProject, 
+      id, 
+      liveUrl: insertProject.liveUrl || null,
+      githubUrl: insertProject.githubUrl || null,
+      featured: insertProject.featured || false,
+      createdAt: new Date() 
+    };
+    this.projects.set(id, project);
+    return project;
+  }
+
+  async updateProject(id: string, updateData: Partial<InsertProject>): Promise<Project | undefined> {
+    const project = this.projects.get(id);
+    if (!project) return undefined;
+    
+    const updatedProject = { ...project, ...updateData };
+    this.projects.set(id, updatedProject);
+    return updatedProject;
+  }
+
+  async deleteProject(id: string): Promise<boolean> {
+    return this.projects.delete(id);
+  }
+
+  async createContact(insertContact: InsertContact): Promise<Contact> {
+    const id = randomUUID();
+    const contact: Contact = { 
+      ...insertContact, 
+      id, 
+      createdAt: new Date() 
+    };
+    this.contacts.set(id, contact);
+    return contact;
+  }
+
+  async getContacts(): Promise<Contact[]> {
+    return Array.from(this.contacts.values()).sort((a, b) => 
+      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getBlogPosts(): Promise<BlogPost[]> {
+    return Array.from(this.blogPosts.values()).sort((a, b) => 
+      new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime()
+    );
+  }
+
+  async getPublishedBlogPosts(): Promise<BlogPost[]> {
+    return Array.from(this.blogPosts.values())
+      .filter(post => post.published)
+      .sort((a, b) => new Date(b.createdAt!).getTime() - new Date(a.createdAt!).getTime());
+  }
+
+  async getBlogPost(id: string): Promise<BlogPost | undefined> {
+    return this.blogPosts.get(id);
+  }
+
+  async createBlogPost(insertBlogPost: InsertBlogPost): Promise<BlogPost> {
+    const id = randomUUID();
+    const blogPost: BlogPost = { 
+      ...insertBlogPost, 
+      id, 
+      published: insertBlogPost.published || false,
+      createdAt: new Date() 
+    };
+    this.blogPosts.set(id, blogPost);
+    return blogPost;
+  }
+}
+
+export const storage = new MemStorage();
