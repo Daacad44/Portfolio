@@ -19,6 +19,8 @@ export const projects = pgTable("projects", {
   githubUrl: text("github_url"),
   category: text("category").notNull(),
   featured: boolean("featured").default(false),
+  projectFiles: text("project_files").array().default([]),
+  deploymentUrl: text("deployment_url"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

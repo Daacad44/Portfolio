@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import profileImage from "@assets/033A2171 copy_1756810697849.jpg";
 
 const expertiseAreas = [
   {
@@ -60,14 +61,29 @@ export default function AboutSection() {
           </div>
 
           <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-              alt="Modern development workspace"
-              className="rounded-xl shadow-2xl w-full h-auto animate-float"
-              data-testid="img-workspace"
-            />
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse">
-              <i className="fas fa-code text-2xl text-white"></i>
+            <div className="grid grid-cols-1 gap-6">
+              <div className="relative">
+                <img
+                  src={profileImage}
+                  alt="Daacad - Professional Developer"
+                  className="rounded-xl shadow-2xl w-full h-80 object-cover animate-float"
+                  data-testid="img-profile-about"
+                />
+                <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse">
+                  <i className="fas fa-code text-xl text-white"></i>
+                </div>
+              </div>
+              <div className="relative">
+                <img
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=500"
+                  alt="Modern development setup"
+                  className="rounded-xl shadow-xl w-full h-64 object-cover"
+                  data-testid="img-workspace"
+                />
+                <div className="absolute -bottom-3 -left-3 w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center animate-bounce">
+                  <i className="fas fa-laptop-code text-sm text-white"></i>
+                </div>
+              </div>
             </div>
           </div>
         </div>

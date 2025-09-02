@@ -13,6 +13,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { insertContactSchema } from "@shared/schema";
 import { Phone, Mail, Clock } from "lucide-react";
 import { z } from "zod";
+import profileImage from "@assets/033A2171 copy_1756810697849.jpg";
 
 const contactFormSchema = insertContactSchema.extend({
   subject: z.string().min(1, "Please select a subject"),
@@ -73,7 +74,22 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-3 gap-12">
+          {/* Profile Image */}
+          <div className="flex justify-center">
+            <div className="relative">
+              <img
+                src={profileImage}
+                alt="Daacad - Contact"
+                className="w-80 h-80 object-cover rounded-2xl shadow-2xl border-4 border-primary/20"
+                data-testid="img-contact-profile"
+              />
+              <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse">
+                <Mail className="text-white h-8 w-8" />
+              </div>
+            </div>
+          </div>
+
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
@@ -166,7 +182,7 @@ export default function ContactSection() {
           </div>
 
           {/* Contact Form */}
-          <Card className="p-8">
+          <Card className="p-8 bg-gradient-to-br from-background to-muted/30 border-2 border-primary/10">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">

@@ -15,6 +15,8 @@ import { z } from "zod";
 
 const projectFormSchema = insertProjectSchema.extend({
   technologiesString: z.string().min(1, "Please enter at least one technology"),
+  projectFiles: z.array(z.string()).optional(),
+  deploymentUrl: z.string().optional(),
 });
 
 type ProjectFormData = z.infer<typeof projectFormSchema> & {
@@ -28,6 +30,7 @@ interface ProjectUploadModalProps {
 
 export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadModalProps) {
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [projectFiles, setProjectFiles] = useState<File[]>([]);
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -43,6 +46,8 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
       githubUrl: "",
       category: "",
       featured: false,
+      projectFiles: [],
+      deploymentUrl: "",
     },
   });
 
@@ -61,6 +66,15 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
         formData.append("image", imageFile);
       } else if (data.image) {
         formData.append("image", data.image);
+      }
+      
+      // Handle project files
+      projectFiles.forEach((file, index) => {
+        formData.append(`projectFile_${index}`, file);
+      });
+      
+      if (data.deploymentUrl) {
+        formData.append("deploymentUrl", data.deploymentUrl);
       }
 
       const response = await fetch("/api/projects", {
@@ -81,6 +95,7 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
       });
       form.reset();
       setImageFile(null);
+      setProjectFiles([]);
       onClose();
       queryClient.invalidateQueries({ queryKey: ["/api/projects"] });
       queryClient.invalidateQueries({ queryKey: ["/api/projects/featured"] });
@@ -103,6 +118,11 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
     if (file) {
       setImageFile(file);
     }
+  };
+
+  const handleProjectFilesChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    setProjectFiles(files);
   };
 
   return (
@@ -164,6 +184,31 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
               <p className="text-xs text-muted-foreground mt-1">
                 Or provide an image URL below
               </p>
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium mb-2">Project Files (HTML, CSS, JS, etc.)</label>
+              <input
+                type="file"
+                multiple
+                accept=".html,.css,.js,.json,.md,.txt,.zip"
+                onChange={handleProjectFilesChange}
+                className="w-full px-3 py-2 border border-border rounded-md"
+                data-testid="input-project-files"
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Upload HTML files, CSS, JavaScript, or ZIP archive of your project
+              </p>
+              {projectFiles.length > 0 && (
+                <div className="mt-2">
+                  <p className="text-xs font-medium">Selected files:</p>
+                  <ul className="text-xs text-muted-foreground">
+                    {projectFiles.map((file, index) => (
+                      <li key={index}>• {file.name}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <FormField
@@ -264,6 +309,25 @@ export default function ProjectUploadModal({ isOpen, onClose }: ProjectUploadMod
                   </FormItem>
                 )}
               />
+
+            <FormField
+              control={form.control}
+              name="deploymentUrl"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Deployment URL (for hosted projects)</FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="https://myproject.netlify.app" 
+                      {...field} 
+                      value={field.value || ""}
+                      data-testid="input-project-deployment-url"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             </div>
 
             <FormField
