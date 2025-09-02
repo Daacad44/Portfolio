@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import profileImage from "@assets/033A2171 copy_1756810697849.jpg";
 
 export default function HeroSection() {
   const scrollToSection = (href: string) => {
@@ -14,85 +15,91 @@ export default function HeroSection() {
       id="home"
       className="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-7xl mx-auto text-center">
-        <div className="mb-8">
-          <div className="relative w-48 h-48 mx-auto mb-8">
-            <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
-              alt="Daacad - Professional Developer"
-              className="w-full h-full object-cover rounded-full border-4 border-primary animate-glow"
-              data-testid="img-profile"
-            />
-            <div className="absolute inset-0 rounded-full border-4 border-secondary animate-pulse opacity-50"></div>
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Profile Image - Left Side */}
+          <div className="flex justify-center lg:justify-start">
+            <div className="relative w-80 h-80">
+              <img
+                src={profileImage}
+                alt="Daacad - Professional Developer"
+                className="w-full h-full object-cover rounded-2xl border-4 border-primary animate-glow shadow-2xl"
+                data-testid="img-profile"
+              />
+              <div className="absolute inset-0 rounded-2xl border-4 border-secondary animate-pulse opacity-30"></div>
+            </div>
           </div>
-        </div>
 
-        <h1 className="text-5xl md:text-7xl font-bold mb-4" data-testid="text-name">
-          <span className="gradient-text">Daacad</span>
-        </h1>
-        <h2 className="text-2xl md:text-3xl text-muted-foreground mb-6" data-testid="text-title">
-          Full-Stack Developer & Designer
-        </h2>
-        <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto" data-testid="text-tagline">
-          Crafting innovative digital solutions with expertise in web development, mobile apps, and creative design.
-          Transforming ideas into functional, beautiful experiences.
-        </p>
+          {/* Content - Right Side */}
+          <div className="text-center lg:text-left">
+            <h1 className="text-5xl md:text-7xl font-bold mb-4" data-testid="text-name">
+              <span className="gradient-text">Daacad</span>
+            </h1>
+            <h2 className="text-2xl md:text-3xl text-muted-foreground mb-6" data-testid="text-title">
+              Full-Stack Developer & Designer
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl" data-testid="text-tagline">
+              Crafting innovative digital solutions with expertise in web development, mobile apps, and creative design.
+              Transforming ideas into functional, beautiful experiences.
+            </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button
-            onClick={() => scrollToSection("#projects")}
-            className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105"
-            data-testid="button-view-work"
-          >
-            View My Work
-          </Button>
-          <Button
-            variant="outline"
-            onClick={() => scrollToSection("#contact")}
-            className="px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all"
-            data-testid="button-get-in-touch"
-          >
-            Get In Touch
-          </Button>
-        </div>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+              <Button
+                onClick={() => scrollToSection("#projects")}
+                className="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105"
+                data-testid="button-view-work"
+              >
+                View My Work
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => scrollToSection("#contact")}
+                className="px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all"
+                data-testid="button-get-in-touch"
+              >
+                Get In Touch
+              </Button>
+            </div>
 
-        <div className="mt-12 flex justify-center space-x-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors text-2xl"
-            data-testid="link-github"
-          >
-            <i className="fab fa-github"></i>
-          </a>
-          <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors text-2xl"
-            data-testid="link-linkedin"
-          >
-            <i className="fab fa-linkedin"></i>
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors text-2xl"
-            data-testid="link-twitter"
-          >
-            <i className="fab fa-twitter"></i>
-          </a>
-          <a
-            href="https://dribbble.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors text-2xl"
-            data-testid="link-dribbble"
-          >
-            <i className="fab fa-dribbble"></i>
-          </a>
+            <div className="mt-12 flex justify-center lg:justify-start space-x-6">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors text-2xl"
+                data-testid="link-github"
+              >
+                <i className="fab fa-github"></i>
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors text-2xl"
+                data-testid="link-linkedin"
+              >
+                <i className="fab fa-linkedin"></i>
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors text-2xl"
+                data-testid="link-twitter"
+              >
+                <i className="fab fa-twitter"></i>
+              </a>
+              <a
+                href="https://dribbble.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors text-2xl"
+                data-testid="link-dribbble"
+              >
+                <i className="fab fa-dribbble"></i>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
