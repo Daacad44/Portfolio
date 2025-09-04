@@ -3,9 +3,34 @@ import express from "express";
 import { createServer, type Server } from "http";
 import multer from "multer";
 import path from "path";
+import session from "express-session";
+import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
 import { insertProjectSchema, insertContactSchema } from "@shared/schema";
 import { z } from "zod";
+import { pool } from "./db";
+
+// Session store
+const pgStore = connectPg(session);
+const sessionStore = new pgStore({
+  pool: pool,
+  createTableIfMissing: true,
+  tableName: 'session'
+});
+
+// Authentication middleware
+function requireAuth(req: any, res: any, next: any) {
+  if (req.session?.user) {
+    return next();
+  }
+  res.status(401).json({ error: 'Authentication required' });
+}
+
+// Login schema
+const loginSchema = z.object({
+  username: z.string().min(1, 'Username is required'),
+  password: z.string().min(1, 'Password is required')
+});
 
 // Configure multer for file uploads
 const upload = multer({
@@ -27,6 +52,59 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Session middleware
+  app.use(session({
+    store: sessionStore,
+    secret: process.env.SESSION_SECRET || 'dev-secret-key',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      secure: false, // Set to true in production with HTTPS
+      httpOnly: true,
+      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    }
+  }));
+
+  // Authentication routes
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, password } = loginSchema.parse(req.body);
+      const user = await storage.authenticateUser(username, password);
+      
+      if (!user) {
+        return res.status(401).json({ error: 'Invalid username or password' });
+      }
+      
+      (req.session as any).user = { id: user.id, username: user.username };
+      res.json({ user: { id: user.id, username: user.username } });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: 'Invalid input', details: error.errors });
+      }
+      console.error('Login error:', error);
+      res.status(500).json({ error: 'Login failed' });
+    }
+  });
+
+  app.post("/api/auth/logout", (req, res) => {
+    req.session?.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ error: 'Logout failed' });
+      }
+      res.clearCookie('connect.sid');
+      res.json({ message: 'Logged out successfully' });
+    });
+  });
+
+  app.get("/api/auth/me", (req, res) => {
+    const user = (req.session as any)?.user;
+    if (user) {
+      res.json({ user });
+    } else {
+      res.status(401).json({ error: 'Not authenticated' });
+    }
+  });
+
   // Projects API
   app.get("/api/projects", async (req, res) => {
     try {
@@ -58,7 +136,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/projects", upload.single('image'), async (req, res) => {
+  app.post("/api/projects", requireAuth, upload.single('image'), async (req, res) => {
     try {
       const data = {
         ...req.body,
