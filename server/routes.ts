@@ -9,6 +9,23 @@ import { storage } from "./storage";
 import { insertProjectSchema, insertContactSchema } from "@shared/schema";
 import { z } from "zod";
 import { pool } from "./db";
+import rateLimit from "express-rate-limit";
+
+// Rate limiting for auth endpoints
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5, // limit each IP to 5 requests per windowMs
+  message: { error: 'Too many login attempts, please try again later.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+// Anti-bot middleware for admin paths
+function antiBot(req: any, res: any, next: any) {
+  // Add no-index headers to prevent search engine crawling
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow, nosnippet, noarchive');
+  next();
+}
 
 // Session store
 const pgStore = connectPg(session);
@@ -65,8 +82,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   }));
 
-  // Authentication routes
-  app.post("/api/auth/login", async (req, res) => {
+  // Authentication routes with rate limiting and anti-bot protection
+  app.post("/api/auth/login", authLimiter, antiBot, async (req, res) => {
     try {
       const { username, password } = loginSchema.parse(req.body);
       const user = await storage.authenticateUser(username, password);
@@ -86,7 +103,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/auth/logout", (req, res) => {
+  app.post("/api/auth/logout", antiBot, (req, res) => {
     req.session?.destroy((err) => {
       if (err) {
         return res.status(500).json({ error: 'Logout failed' });
@@ -96,7 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  app.get("/api/auth/me", (req, res) => {
+  app.get("/api/auth/me", antiBot, (req, res) => {
     const user = (req.session as any)?.user;
     if (user) {
       res.json({ user });

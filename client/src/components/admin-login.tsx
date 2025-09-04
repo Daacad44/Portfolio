@@ -148,11 +148,9 @@ export function AdminLogin({ onSuccess }: AdminLoginProps) {
           </Form>
 
           <div className="mt-6 text-center text-sm text-muted-foreground">
-            <p>Default credentials:</p>
-            <p className="font-mono">Username: admin</p>
-            <p className="font-mono">Password: admin123</p>
-            <p className="text-xs mt-2 text-destructive">
-              ⚠️ Change these credentials after first login
+            <p>Developer Access Only</p>
+            <p className="text-xs mt-2">
+              🔒 Secure admin portal
             </p>
           </div>
         </CardContent>

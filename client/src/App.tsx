@@ -10,10 +10,14 @@ import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
 function Router() {
+  // Secret admin path - only accessible to developers
+  const ADMIN_PATH = import.meta.env.VITE_ADMIN_PATH || '/daacad-dev-portal-x9k2m';
+  
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/admin" component={Admin} />
+      {/* Hidden admin route - no public links to this path */}
+      <Route path={ADMIN_PATH} component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );
