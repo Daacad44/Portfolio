@@ -93,7 +93,7 @@ export class MemStorage implements IStorage {
         id: "5",
         title: "Food Delivery App",
         description: "Modern food delivery mobile application with restaurant listings, order tracking, and payment integration.",
-        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+        image: "https://images.unsplash.com/photo-1526367790999-0150786686a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
         technologies: ["Flutter", "Dart", "Firebase", "Google Maps API", "Stripe"],
         liveUrl: "https://foodie-delivery.example.com",
         githubUrl: "https://github.com/daacad/food-delivery-app",
