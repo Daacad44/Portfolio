@@ -29,13 +29,13 @@ export default function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20 md:h-24">
+        <div className="flex justify-between items-center h-24 md:h-28 lg:h-32">
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
               <img
                 src={logoImage}
                 alt="Daacad Developer Logo"
-                className="h-16 md:h-20 w-auto object-contain hover:scale-105 transition-transform duration-200"
+                className="h-20 md:h-24 lg:h-28 w-auto object-contain hover:scale-105 transition-transform duration-200"
                 data-testid="img-logo"
               />
             </div>
