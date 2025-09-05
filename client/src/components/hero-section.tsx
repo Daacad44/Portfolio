@@ -34,11 +34,11 @@ export default function HeroSection() {
           {/* Content - Right Side */}
           <div className="text-center lg:text-left">
             {/* Logo in hero section */}
-            <div className="flex justify-center lg:justify-start mb-6">
+            <div className="flex justify-center lg:justify-start mb-8">
               <img
                 src={logoImage}
                 alt="Daacad Developer Logo"
-                className="h-16 w-auto object-contain"
+                className="h-24 md:h-28 w-auto object-contain animate-logo-glow"
                 data-testid="img-hero-logo"
               />
             </div>

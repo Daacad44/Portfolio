@@ -29,11 +29,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-3 mb-4">
+            <div className="flex items-center space-x-3 mb-6">
               <img
                 src={logoImage}
                 alt="Daacad Developer Logo"
-                className="h-8 w-auto object-contain"
+                className="h-12 w-auto object-contain filter drop-shadow-sm"
                 data-testid="img-footer-logo"
               />
             </div>

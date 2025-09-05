@@ -35,7 +35,7 @@ export default function Navigation() {
               <img
                 src={logoImage}
                 alt="Daacad Developer Logo"
-                className="h-10 w-auto object-contain"
+                className="h-12 w-auto object-contain hover:scale-105 transition-transform duration-200"
                 data-testid="img-logo"
               />
             </div>
@@ -84,7 +84,7 @@ export default function Navigation() {
                   <img
                     src={logoImage}
                     alt="Daacad Developer Logo"
-                    className="h-12 w-auto object-contain"
+                    className="h-16 w-auto object-contain"
                     data-testid="img-mobile-logo"
                   />
                 </div>
