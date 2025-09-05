@@ -1,3 +1,5 @@
+import logoImage from "@assets/BOOTAN DEVELOPER LOGO DESIGN-05_1757092993050.png";
+
 const quickLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
@@ -27,9 +29,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <h3 className="text-2xl font-bold gradient-text mb-4" data-testid="text-footer-brand">
-              Daacad
-            </h3>
+            <div className="flex items-center space-x-3 mb-4">
+              <img
+                src={logoImage}
+                alt="Daacad Developer Logo"
+                className="h-8 w-auto object-contain"
+                data-testid="img-footer-logo"
+              />
+            </div>
             <p className="text-muted-foreground mb-6 max-w-md" data-testid="text-footer-desc">
               Full-Stack Developer & Designer creating innovative digital solutions
               that bridge creativity and functionality.

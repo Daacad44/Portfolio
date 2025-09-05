@@ -3,6 +3,7 @@ import { useTheme } from "./theme-provider";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Moon, Sun, Menu, Upload, Code2 } from "lucide-react";
+import logoImage from "@assets/BOOTAN DEVELOPER LOGO DESIGN-05_1757092993050.png";
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -31,16 +32,12 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center">
-                <Code2 className="text-white h-5 w-5" />
-              </div>
-              <button
-                onClick={() => scrollToSection("#home")}
-                className="text-2xl font-bold gradient-text"
-                data-testid="link-home"
-              >
-                Daacad
-              </button>
+              <img
+                src={logoImage}
+                alt="Daacad Developer Logo"
+                className="h-10 w-auto object-contain"
+                data-testid="img-logo"
+              />
             </div>
           </div>
 
@@ -83,6 +80,14 @@ export default function Navigation() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px]">
+                <div className="flex justify-center mb-8 mt-4">
+                  <img
+                    src={logoImage}
+                    alt="Daacad Developer Logo"
+                    className="h-12 w-auto object-contain"
+                    data-testid="img-mobile-logo"
+                  />
+                </div>
                 <div className="flex flex-col space-y-4 mt-8">
                   {navLinks.map((link) => (
                     <button

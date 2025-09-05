@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import profileImage from "@assets/033A2171 copy_1756810697849.jpg";
+import logoImage from "@assets/BOOTAN DEVELOPER LOGO DESIGN-05_1757092993050.png";
 
 export default function HeroSection() {
   const scrollToSection = (href: string) => {
@@ -32,6 +33,15 @@ export default function HeroSection() {
 
           {/* Content - Right Side */}
           <div className="text-center lg:text-left">
+            {/* Logo in hero section */}
+            <div className="flex justify-center lg:justify-start mb-6">
+              <img
+                src={logoImage}
+                alt="Daacad Developer Logo"
+                className="h-16 w-auto object-contain"
+                data-testid="img-hero-logo"
+              />
+            </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-4" data-testid="text-name">
               <span className="gradient-text">Daacad</span>
             </h1>
