@@ -10,6 +10,7 @@ import { insertProjectSchema, insertContactSchema } from "@shared/schema";
 import { z } from "zod";
 import { pool } from "./db";
 import rateLimit from "express-rate-limit";
+import { gmailService } from "./gmail";
 
 // Rate limiting for auth endpoints
 const authLimiter = rateLimit({
@@ -177,12 +178,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/contact", async (req, res) => {
     try {
       const validatedData = insertContactSchema.parse(req.body);
+      
+      // Store contact in database
       const contact = await storage.createContact(validatedData);
-      res.status(201).json({ message: "Message sent successfully", contact });
+      
+      // Send email notification via Gmail
+      const emailData = {
+        name: `${validatedData.firstName} ${validatedData.lastName}`,
+        email: validatedData.email,
+        subject: validatedData.subject,
+        message: validatedData.message
+      };
+      
+      const emailSent = await gmailService.sendContactEmail(emailData);
+      
+      if (emailSent) {
+        res.status(201).json({ 
+          message: "Message sent successfully and email notification delivered", 
+          contact 
+        });
+      } else {
+        res.status(201).json({ 
+          message: "Message saved successfully but email notification failed", 
+          contact 
+        });
+      }
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ error: "Invalid contact data", details: error.errors });
       }
+      console.error('Contact submission error:', error);
       res.status(500).json({ error: "Failed to send message" });
     }
   });
