@@ -11,37 +11,46 @@ export interface EmailData {
 export class GmailService {
   private transporter: nodemailer.Transporter | null = null;
   
+  private cleanEnvVariable(value: string | undefined): string | undefined {
+    return value?.trim().replace(/^['"]+|['"]+$/g, '');
+  }
+
   private async createTransporter() {
     try {
-      // OAuth2 configuration
-      const OAuth2 = google.auth.OAuth2;
-      const oauth2Client = new OAuth2(
-        process.env.GMAIL_CLIENT_ID,
-        process.env.GMAIL_CLIENT_SECRET,
-        "https://developers.google.com/oauthplayground"
-      );
+      // Clean up environment variables
+      const refreshToken = this.cleanEnvVariable(process.env.GMAIL_REFRESH_TOKEN);
+      const clientId = this.cleanEnvVariable(process.env.GMAIL_CLIENT_ID);
+      const clientSecret = this.cleanEnvVariable(process.env.GMAIL_CLIENT_SECRET);
+      const gmailUser = this.cleanEnvVariable(process.env.GMAIL_USER);
+      
+      if (!refreshToken || !clientId || !clientSecret || !gmailUser) {
+        const missing = [];
+        if (!refreshToken) missing.push('GMAIL_REFRESH_TOKEN');
+        if (!clientId) missing.push('GMAIL_CLIENT_ID');
+        if (!clientSecret) missing.push('GMAIL_CLIENT_SECRET');
+        if (!gmailUser) missing.push('GMAIL_USER');
+        throw new Error(`Missing required Gmail OAuth2 credentials: ${missing.join(', ')}`);
+      }
 
-      oauth2Client.setCredentials({
-        refresh_token: process.env.GMAIL_REFRESH_TOKEN
-      });
-
-      const accessToken = await oauth2Client.getAccessToken();
-
+      // Let Nodemailer handle token generation and refresh automatically
       this.transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
           type: 'OAuth2',
-          user: process.env.GMAIL_USER || 'daacaddeveloper@gmail.com',
-          clientId: process.env.GMAIL_CLIENT_ID,
-          clientSecret: process.env.GMAIL_CLIENT_SECRET,
-          refreshToken: process.env.GMAIL_REFRESH_TOKEN,
-          accessToken: accessToken.token || '',
+          user: gmailUser,
+          clientId: clientId,
+          clientSecret: clientSecret,
+          refreshToken: refreshToken,
+          // Let Nodemailer handle access token generation
         },
       });
 
       return this.transporter;
     } catch (error) {
       console.error('Error creating Gmail transporter:', error);
+      if (error instanceof Error) {
+        console.error('Error details:', error.message);
+      }
       throw new Error('Failed to create Gmail transporter');
     }
   }
@@ -50,6 +59,11 @@ export class GmailService {
     try {
       if (!this.transporter) {
         await this.createTransporter();
+      }
+
+      if (!this.transporter) {
+        console.error('Gmail transporter failed to initialize');
+        return false;
       }
 
       const mailOptions = {
@@ -115,6 +129,7 @@ Reply directly to: ${data.email}
       }
       
       if (!this.transporter) {
+        console.error('Gmail transporter is null after creation attempt');
         return false;
       }
 
@@ -123,6 +138,9 @@ Reply directly to: ${data.email}
       return true;
     } catch (error) {
       console.error('Gmail connection test failed:', error);
+      if (error instanceof Error) {
+        console.error('Connection test error details:', error.message);
+      }
       return false;
     }
   }
