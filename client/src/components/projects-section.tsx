@@ -1,14 +1,11 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github, Plus, Upload } from "lucide-react";
-import ProjectUploadModal from "./project-upload-modal";
+import { ExternalLink, Github } from "lucide-react";
 import type { Project } from "@shared/schema";
 
 export default function ProjectsSection() {
-  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
   
   const { data: projects, isLoading } = useQuery<Project[]>({
     queryKey: ["/api/projects/featured"],
@@ -109,31 +106,9 @@ export default function ProjectsSection() {
             </Card>
           ))}
 
-          {/* Project Upload Section */}
-          <Card className="p-8 flex flex-col items-center justify-center text-center border-2 border-dashed border-border md:col-span-2 lg:col-span-3">
-            <div className="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mb-4">
-              <Plus className="text-2xl text-white" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2" data-testid="text-upload-title">Add New Project</h3>
-            <p className="text-muted-foreground mb-6 max-w-md" data-testid="text-upload-desc">
-              Upload your latest work to showcase your skills and creativity to potential clients
-            </p>
-            <Button
-              onClick={() => setIsUploadModalOpen(true)}
-              className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105"
-              data-testid="button-upload-project"
-            >
-              <Upload className="mr-2 h-4 w-4" />
-              Upload Project
-            </Button>
-          </Card>
         </div>
       </div>
 
-      <ProjectUploadModal
-        isOpen={isUploadModalOpen}
-        onClose={() => setIsUploadModalOpen(false)}
-      />
     </section>
   );
 }
