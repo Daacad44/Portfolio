@@ -1,11 +1,21 @@
 import nodemailer from 'nodemailer';
-import { google } from 'googleapis';
 
 export interface EmailData {
   name: string;
   email: string;
   subject: string;
   message: string;
+}
+
+function escapeHtml(text: string): string {
+  const map: { [key: string]: string } = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.replace(/[&<>"']/g, (m) => map[m]);
 }
 
 export class GmailService {
@@ -66,10 +76,23 @@ export class GmailService {
         return false;
       }
 
+      const gmailUser = this.cleanEnvVariable(process.env.GMAIL_USER);
+      const receiverEmail = this.cleanEnvVariable(process.env.CONTACT_RECEIVER_EMAIL) || gmailUser;
+      
+      // Sanitize subject to prevent header injection
+      const cleanSubject = data.subject.replace(/[\r\n]/g, ' ').trim();
+      
       const mailOptions = {
-        from: process.env.GMAIL_USER || 'daacaddeveloper@gmail.com',
-        to: 'daacaddeveloper@gmail.com',
-        subject: `Portfolio Contact: ${data.subject}`,
+        from: {
+          name: 'Daacad Portfolio',
+          address: gmailUser || 'daacaddeveloper@gmail.com'
+        },
+        to: receiverEmail?.split(',').map(email => email.trim()) || 'daacaddeveloper@gmail.com',
+        replyTo: data.email,
+        subject: `Portfolio Contact: ${cleanSubject}`,
+        headers: {
+          'X-Priority': '3 (Normal)'
+        },
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
             <h2 style="color: #333; border-bottom: 2px solid #4f46e5; padding-bottom: 10px;">
@@ -77,14 +100,14 @@ export class GmailService {
             </h2>
             
             <div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; margin: 20px 0;">
-              <p><strong>Name:</strong> ${data.name}</p>
-              <p><strong>Email:</strong> ${data.email}</p>
-              <p><strong>Subject:</strong> ${data.subject}</p>
+              <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
+              <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
+              <p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
             </div>
             
             <div style="background-color: #ffffff; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
               <h3 style="color: #4f46e5; margin-top: 0;">Message:</h3>
-              <p style="line-height: 1.6; color: #374151;">${data.message.replace(/\n/g, '<br>')}</p>
+              <p style="line-height: 1.6; color: #374151;">${escapeHtml(data.message).replace(/\n/g, '<br>')}</p>
             </div>
             
             <div style="margin-top: 20px; padding: 15px; background-color: #fef3c7; border-radius: 8px;">
@@ -117,6 +140,21 @@ Reply directly to: ${data.email}
       return true;
     } catch (error) {
       console.error('Error sending email:', error);
+      if (error instanceof Error) {
+        console.error('Email error details:', {
+          message: error.message,
+          // Log additional Nodemailer error details if available
+          code: (error as any).code,
+          command: (error as any).command,
+          response: (error as any).response
+        });
+        
+        // Reset transporter on authentication errors to force recreation
+        if ((error as any).code === 'EAUTH' || (error as any).code === 'EAUTHENTICATIONFAILED') {
+          console.log('Authentication error detected, resetting transporter');
+          this.transporter = null;
+        }
+      }
       return false;
     }
   }

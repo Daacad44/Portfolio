@@ -21,6 +21,15 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// Rate limiting for contact form
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 10, // limit each IP to 10 contact submissions per 15 minutes
+  message: { error: 'Too many contact submissions, please try again later.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
 // Anti-bot middleware for admin paths
 function antiBot(req: any, res: any, next: any) {
   // Add no-index headers to prevent search engine crawling
@@ -70,6 +79,20 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Enable trust proxy for accurate rate limiting behind reverse proxies
+  app.set('trust proxy', 1);
+
+  // Test Gmail connection on startup
+  gmailService.testConnection().then(result => {
+    if (result) {
+      console.log('✓ Gmail service initialized successfully');
+    } else {
+      console.log('⚠ Gmail service connection failed - check credentials');
+    }
+  }).catch(err => {
+    console.log('⚠ Gmail service startup test failed:', err.message);
+  });
+
   // Session middleware
   app.use(session({
     store: sessionStore,
@@ -175,7 +198,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Contact API
-  app.post("/api/contact", async (req, res) => {
+  app.post("/api/contact", contactLimiter, async (req, res) => {
     try {
       const validatedData = insertContactSchema.parse(req.body);
       
