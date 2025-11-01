@@ -1,0 +1,1593 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daacad - Full-Stack Developer & Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --background: hsl(222 84% 4%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222 84% 4%);
+            --card-foreground: hsl(210 40% 98%);
+            --popover: hsl(222 84% 4%);
+            --popover-foreground: hsl(210 40% 98%);
+            --primary: hsl(217 91% 60%);
+            --primary-foreground: hsl(222 84% 4%);
+            --secondary: hsl(262 83% 58%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217 33% 17%);
+            --muted-foreground: hsl(215 20% 65%);
+            --accent: hsl(217 91% 60%);
+            --accent-foreground: hsl(222 84% 4%);
+            --destructive: hsl(0 63% 31%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(217 33% 17%);
+            --input: hsl(217 33% 17%);
+            --ring: hsl(224 71% 4%);
+            --radius: 0.5rem;
+        }
+        
+        .light {
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222 84% 4%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 4%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222 84% 4%);
+            --primary: hsl(217 91% 60%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222 84% 4%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222 84% 4%);
+            --destructive: hsl(0 84% 60%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214 32% 91%);
+            --input: hsl(214 32% 91%);
+            --ring: hsl(215 20% 65%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: Inter, system-ui, sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px hsl(var(--primary)); }
+            to { box-shadow: 0 0 30px hsl(var(--primary)), 0 0 40px hsl(var(--primary)); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .skill-bar {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)));
+            border-radius: inherit;
+            transition: width 2s ease-in-out;
+            position: relative;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .testimonial-card {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .counter {
+            font-size: 3rem;
+            font-weight: 800;
+            color: hsl(var(--primary));
+        }
+        
+        .project-preview {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            group cursor-pointer;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(139, 92, 246, 0.9));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-preview:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .counter {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <!-- @COMPONENT: Navigation [sticky header with theme toggle] -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold gradient-text">Daacad</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="text-foreground hover:text-primary transition-colors">About</a>
+                    <a href="#skills" class="text-foreground hover:text-primary transition-colors">Skills</a>
+                    <a href="#services" class="text-foreground hover:text-primary transition-colors">Services</a>
+                    <a href="#projects" class="text-foreground hover:text-primary transition-colors">Projects</a>
+                    <a href="#contact" class="text-foreground hover:text-primary transition-colors">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-muted hover:bg-accent transition-colors">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="md:hidden p-2 rounded-lg bg-muted hover:bg-accent transition-colors">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- Hero Section -->
+    <!-- @COMPONENT: HeroSection [main landing area with profile image and introduction] -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-8">
+                <!-- Professional headshot of a confident software developer -->
+                <div class="relative w-48 h-48 mx-auto mb-8">
+                    <img 
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Daacad - Professional Developer Portrait" 
+                        class="w-full h-full object-cover rounded-full border-4 border-primary animate-glow"
+                        data-mock="true"
+                    />
+                    <div class="absolute inset-0 rounded-full border-4 border-secondary animate-pulse opacity-50"></div>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                <span class="gradient-text">Daacad</span>
+            </h1>
+            <h2 class="text-2xl md:text-3xl text-muted-foreground mb-6">
+                Full-Stack Developer & Designer
+            </h2>
+            <p class="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+                Crafting innovative digital solutions with expertise in web development, mobile apps, and creative design. 
+                Transforming ideas into functional, beautiful experiences.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button class="px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105">
+                    View My Work
+                </button>
+                <button class="px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all">
+                    Get In Touch
+                </button>
+            </div>
+            
+            <div class="mt-12 flex justify-center space-x-6">
+                <a href="#" class="text-muted-foreground hover:text-primary transition-colors text-2xl">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="text-muted-foreground hover:text-primary transition-colors text-2xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="text-muted-foreground hover:text-primary transition-colors text-2xl">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-muted-foreground hover:text-primary transition-colors text-2xl">
+                    <i class="fab fa-dribbble"></i>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-muted-foreground"></i>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: HeroSection -->
+
+    <!-- About Me Section -->
+    <!-- @COMPONENT: AboutSection [detailed biography and expertise areas] -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Passionate about creating digital experiences that make a difference
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold mb-4">My Journey</h3>
+                    <p class="text-muted-foreground text-lg leading-relaxed">
+                        With years of experience in the digital landscape, I specialize in creating comprehensive solutions 
+                        that bridge the gap between stunning design and powerful functionality. My expertise spans across 
+                        multiple domains, allowing me to deliver end-to-end digital experiences.
+                    </p>
+                    <p class="text-muted-foreground text-lg leading-relaxed">
+                        I'm passionate about staying at the forefront of technology trends and continuously expanding my 
+                        skill set to provide clients with cutting-edge solutions that drive results and exceed expectations.
+                    </p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4 mt-8">
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <h4 class="font-semibold text-primary mb-2">Web Design</h4>
+                            <p class="text-sm text-muted-foreground">Creating responsive, modern websites</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <h4 class="font-semibold text-primary mb-2">Mobile App Design</h4>
+                            <p class="text-sm text-muted-foreground">iOS and Android app interfaces</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <h4 class="font-semibold text-primary mb-2">UI/UX Design</h4>
+                            <p class="text-sm text-muted-foreground">User-centered design solutions</p>
+                        </div>
+                        <div class="bg-card border border-border rounded-lg p-4">
+                            <h4 class="font-semibold text-primary mb-2">Content Creation</h4>
+                            <p class="text-sm text-muted-foreground">Writing, video editing, and graphics</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <!-- Modern workspace setup with multiple monitors and design tools -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                        alt="Modern development workspace with coding setup" 
+                        class="rounded-xl shadow-2xl w-full h-auto animate-float"
+                        data-mock="true"
+                    />
+                    <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center animate-pulse">
+                        <i class="fas fa-code text-2xl text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AboutSection -->
+
+    <!-- Skills & Technologies Section -->
+    <!-- @COMPONENT: SkillsSection [interactive skill bars and technology showcase] -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Skills & <span class="gradient-text">Technologies</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    A comprehensive toolkit for building modern digital solutions
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-4 gap-8">
+                <!-- Frontend Skills -->
+                <div class="bg-card border border-border rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-laptop-code text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Frontend</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">HTML/CSS</span>
+                                <span class="text-sm text-muted-foreground">95%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">JavaScript</span>
+                                <span class="text-sm text-muted-foreground">90%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">React.js</span>
+                                <span class="text-sm text-muted-foreground">88%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Tailwind CSS</span>
+                                <span class="text-sm text-muted-foreground">92%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend Skills -->
+                <div class="bg-card border border-border rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-server text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Backend</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Node.js</span>
+                                <span class="text-sm text-muted-foreground">85%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Python</span>
+                                <span class="text-sm text-muted-foreground">80%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">PHP</span>
+                                <span class="text-sm text-muted-foreground">78%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Django</span>
+                                <span class="text-sm text-muted-foreground">75%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Database Skills -->
+                <div class="bg-card border border-border rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-database text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Databases</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">MySQL</span>
+                                <span class="text-sm text-muted-foreground">88%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">PostgreSQL</span>
+                                <span class="text-sm text-muted-foreground">82%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">MongoDB</span>
+                                <span class="text-sm text-muted-foreground">80%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools & Design -->
+                <div class="bg-card border border-border rounded-xl p-6 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-tools text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Tools & Design</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Figma</span>
+                                <span class="text-sm text-muted-foreground">90%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Git/GitHub</span>
+                                <span class="text-sm text-muted-foreground">85%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">Adobe CC</span>
+                                <span class="text-sm text-muted-foreground">88%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-sm font-medium">WordPress</span>
+                                <span class="text-sm text-muted-foreground">92%</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2 skill-bar">
+                                <div class="skill-progress h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: SkillsSection -->
+
+    <!-- Services Section -->
+    <!-- @COMPONENT: ServicesSection [comprehensive service offerings] -->
+    <section id="services" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">My <span class="gradient-text">Services</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Comprehensive digital solutions tailored to your needs
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Web Development</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Custom websites and web applications built with modern technologies and best practices.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Responsive Design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Performance Optimization
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            SEO Friendly
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Mobile App Development</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Native and cross-platform mobile applications for iOS and Android platforms.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            React Native
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Flutter Development
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            App Store Deployment
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">UI/UX Design</h3>
+                    <p class="text-muted-foreground mb-6">
+                        User-centered design solutions that create engaging and intuitive experiences.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            User Research
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Wireframing & Prototyping
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Design Systems
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-video text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Graphic & Video Editing</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Creative visual content that communicates your brand message effectively.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Brand Identity Design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Motion Graphics
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Video Production
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-pen-fancy text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Content & CV Writing</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Professional content creation and CV writing services that get results.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            SEO Content Writing
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Professional CV Design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Technical Documentation
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-card border border-border rounded-xl p-8 card-hover">
+                    <div class="w-16 h-16 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">IT Consultancy</h3>
+                    <p class="text-muted-foreground mb-6">
+                        Strategic technology consulting to help businesses make informed decisions.
+                    </p>
+                    <ul class="space-y-2 text-sm text-muted-foreground">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Technology Assessment
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Digital Transformation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            Project Management
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ServicesSection -->
+
+    <!-- Projects Section -->
+    <!-- @COMPONENT: ProjectsSection [showcase with live preview functionality] -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    A showcase of my latest work and creative solutions
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <div class="project-preview">
+                        <!-- Modern e-commerce website interface on laptop screen -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                            alt="E-commerce website project showcase" 
+                            class="w-full h-48 object-cover"
+                            data-mock="true"
+                        />
+                        <div class="project-overlay">
+                            <div class="text-center text-white">
+                                <button class="px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30 hover:bg-white/30 transition-all mb-4">
+                                    <i class="fas fa-external-link-alt mr-2"></i>
+                                    Live Preview
+                                </button>
+                                <p class="text-sm">Click to view live demo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">E-Commerce Platform</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Modern e-commerce solution with React, Node.js, and PostgreSQL
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">React</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">Node.js</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">PostgreSQL</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                View Details
+                            </button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-sm hover:bg-accent transition-colors">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <div class="project-preview">
+                        <!-- Mobile app design mockup on smartphone screens -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                            alt="Mobile fitness app interface design" 
+                            class="w-full h-48 object-cover"
+                            data-mock="true"
+                        />
+                        <div class="project-overlay">
+                            <div class="text-center text-white">
+                                <button class="px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30 hover:bg-white/30 transition-all mb-4">
+                                    <i class="fas fa-mobile-alt mr-2"></i>
+                                    App Preview
+                                </button>
+                                <p class="text-sm">Interactive mobile demo</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Fitness Mobile App</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Cross-platform fitness tracking app with social features
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs">React Native</span>
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs">Firebase</span>
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs">Redux</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                View Details
+                            </button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-sm hover:bg-accent transition-colors">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <div class="project-preview">
+                        <!-- Dashboard analytics interface with charts and graphs -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=400" 
+                            alt="Analytics dashboard with data visualization" 
+                            class="w-full h-48 object-cover"
+                            data-mock="true"
+                        />
+                        <div class="project-overlay">
+                            <div class="text-center text-white">
+                                <button class="px-6 py-3 bg-white/20 backdrop-blur-sm rounded-lg border border-white/30 hover:bg-white/30 transition-all mb-4">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    Dashboard Demo
+                                </button>
+                                <p class="text-sm">Explore interactive features</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Analytics Dashboard</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Real-time analytics dashboard with data visualization
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">Vue.js</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">D3.js</span>
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">Python</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button class="flex-1 px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                View Details
+                            </button>
+                            <button class="px-4 py-2 border border-border rounded-lg text-sm hover:bg-accent transition-colors">
+                                <i class="fab fa-github"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Upload Section -->
+                <div class="bg-card border-2 border-dashed border-border rounded-xl p-8 flex flex-col items-center justify-center text-center md:col-span-2 lg:col-span-3">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-plus text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Add New Project</h3>
+                    <p class="text-muted-foreground mb-6 max-w-md">
+                        Upload your latest work to showcase your skills and creativity to potential clients
+                    </p>
+                    <button class="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-all transform hover:scale-105" data-implementation="Should open project upload modal">
+                        <i class="fas fa-upload mr-2"></i>
+                        Upload Project
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ProjectsSection -->
+
+    <!-- Portfolio Gallery Section -->
+    <!-- @COMPONENT: PortfolioGallery [interactive visual showcase] -->
+    <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Portfolio <span class="gradient-text">Gallery</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Visual showcase of creative work across different disciplines
+                </p>
+            </div>
+            
+            <div class="flex justify-center mb-8">
+                <div class="bg-muted rounded-lg p-1 flex space-x-1">
+                    <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium">All</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground rounded-md text-sm font-medium transition-colors">Web Design</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground rounded-md text-sm font-medium transition-colors">UI/UX</button>
+                    <button class="px-4 py-2 text-muted-foreground hover:text-foreground rounded-md text-sm font-medium transition-colors">Graphics</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Creative web design layout with modern typography -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Modern web design with clean typography and layout" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Mobile app UI design with vibrant colors -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Colorful mobile app interface design" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Brand identity design with logo and business cards -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Brand identity design with business cards and logo" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- User interface dashboard design with charts -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Dashboard UI design with data visualization" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Creative poster design with bold typography -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Creative poster design with modern typography" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="aspect-square bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Website wireframe and prototyping design -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                        alt="Website wireframes and prototyping sketches" 
+                        class="w-full h-full object-cover"
+                        data-mock="true"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: PortfolioGallery -->
+
+    <!-- Testimonials Section -->
+    <!-- @COMPONENT: TestimonialsSection [client reviews carousel] -->
+    <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Client <span class="gradient-text">Testimonials</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    What clients say about working with me
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-card border border-border rounded-xl p-8 testimonial-card">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-muted-foreground mb-6">
+                        "Daacad delivered an exceptional website that exceeded our expectations. The design is modern, 
+                        functional, and perfectly represents our brand. Highly recommended!"
+                    </p>
+                    <div class="flex items-center">
+                        <!-- Professional business person headshot -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" 
+                            alt="Sarah Johnson - CEO testimonial client" 
+                            class="w-12 h-12 rounded-full mr-4"
+                            data-mock="true"
+                        />
+                        <div>
+                            <p class="font-semibold" data-mock="true">Sarah Johnson</p>
+                            <p class="text-sm text-muted-foreground" data-mock="true">CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-card border border-border rounded-xl p-8 testimonial-card">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-muted-foreground mb-6">
+                        "The mobile app development service was outstanding. Daacad understood our requirements perfectly 
+                        and delivered a user-friendly app that our customers love."
+                    </p>
+                    <div class="flex items-center">
+                        <!-- Professional woman business leader headshot -->
+                        <img 
+                            src="https://pixabay.com/get/gef2da86575b0933310781efc85c174d0a4e9000c4b66a3dbc8231db77fc4327e244f86cd0403e4621c00869147f9a0b5243f2652a50d9f75f55803ebedc3f5c1_1280.jpg" 
+                            alt="Michael Chen - Product Manager testimonial" 
+                            class="w-12 h-12 rounded-full mr-4"
+                            data-mock="true"
+                        />
+                        <div>
+                            <p class="font-semibold" data-mock="true">Michael Chen</p>
+                            <p class="text-sm text-muted-foreground" data-mock="true">Product Manager, InnovateCorp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-card border border-border rounded-xl p-8 testimonial-card">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-muted-foreground mb-6">
+                        "Professional, creative, and reliable. Daacad helped us rebrand our company with stunning visuals 
+                        and a cohesive design strategy that resonated with our audience."
+                    </p>
+                    <div class="flex items-center">
+                        <!-- Creative director professional headshot -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" 
+                            alt="Emily Rodriguez - Creative Director testimonial" 
+                            class="w-12 h-12 rounded-full mr-4"
+                            data-mock="true"
+                        />
+                        <div>
+                            <p class="font-semibold" data-mock="true">Emily Rodriguez</p>
+                            <p class="text-sm text-muted-foreground" data-mock="true">Creative Director, BrandStudio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: TestimonialsSection -->
+
+    <!-- Achievements Section -->
+    <!-- @COMPONENT: AchievementsSection [animated statistics counters] -->
+    <section id="achievements" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Achievements & <span class="gradient-text">Stats</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Numbers that reflect my commitment to excellence
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-project-diagram text-2xl text-white"></i>
+                    </div>
+                    <div class="counter" data-target="150">0</div>
+                    <p class="text-muted-foreground font-medium">Projects Completed</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-2xl text-white"></i>
+                    </div>
+                    <div class="counter" data-target="85">0</div>
+                    <p class="text-muted-foreground font-medium">Happy Clients</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-2xl text-white"></i>
+                    </div>
+                    <div class="counter" data-target="5">0</div>
+                    <p class="text-muted-foreground font-medium">Years Experience</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-secondary to-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-2xl text-white"></i>
+                    </div>
+                    <div class="counter" data-target="12">0</div>
+                    <p class="text-muted-foreground font-medium">Certifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: AchievementsSection -->
+
+    <!-- Blog Section -->
+    <!-- @COMPONENT: BlogSection [latest articles and insights] -->
+    <section id="blog" class="py-20 px-4 sm:px-6 lg:px-8 bg-muted/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Latest <span class="gradient-text">Articles</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Insights and thoughts on technology, design, and development
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Modern code editor showing JavaScript development -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=300" 
+                        alt="JavaScript development code on modern editor" 
+                        class="w-full h-48 object-cover"
+                        data-mock="true"
+                    />
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">Development</span>
+                            <span class="ml-auto text-sm text-muted-foreground" data-mock="true">Jan 15, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-mock="true">
+                            The Future of React: What's Coming in 2024
+                        </h3>
+                        <p class="text-muted-foreground mb-4" data-mock="true">
+                            Exploring the latest React features and how they're shaping the future of web development...
+                        </p>
+                        <button class="text-primary hover:text-primary/80 font-medium transition-colors">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 2 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- UI/UX design process with wireframes and mockups -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=300" 
+                        alt="UX design process with wireframes and sketches" 
+                        class="w-full h-48 object-cover"
+                        data-mock="true"
+                    />
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs">Design</span>
+                            <span class="ml-auto text-sm text-muted-foreground" data-mock="true">Jan 10, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-mock="true">
+                            UX Design Principles That Actually Matter
+                        </h3>
+                        <p class="text-muted-foreground mb-4" data-mock="true">
+                            A deep dive into the fundamental UX principles that create meaningful user experiences...
+                        </p>
+                        <button class="text-primary hover:text-primary/80 font-medium transition-colors">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 3 -->
+                <div class="bg-card border border-border rounded-xl overflow-hidden card-hover">
+                    <!-- Mobile app development process and tools -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=600&h=300" 
+                        alt="Mobile app development with various devices and tools" 
+                        class="w-full h-48 object-cover"
+                        data-mock="true"
+                    />
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs">Mobile</span>
+                            <span class="ml-auto text-sm text-muted-foreground" data-mock="true">Jan 5, 2024</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2" data-mock="true">
+                            Building Cross-Platform Apps with React Native
+                        </h3>
+                        <p class="text-muted-foreground mb-4" data-mock="true">
+                            Best practices and tips for creating high-performance mobile applications...
+                        </p>
+                        <button class="text-primary hover:text-primary/80 font-medium transition-colors">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-primary-foreground transition-all">
+                    View All Articles
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: BlogSection -->
+
+    <!-- Contact Section -->
+    <!-- @COMPONENT: ContactSection [contact information and form] -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Let's discuss your project and bring your ideas to life
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6">Let's Start a Conversation</h3>
+                        <p class="text-muted-foreground text-lg mb-8">
+                            Ready to transform your ideas into digital reality? I'm here to help you create 
+                            exceptional digital experiences that drive results.
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Phone</p>
+                                <p class="text-muted-foreground">+252612599355 / +252688092906</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Email</p>
+                                <p class="text-muted-foreground">daacaddeveloper@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="font-medium">Response Time</p>
+                                <p class="text-muted-foreground">Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6">
+                        <p class="font-medium mb-4">Follow me on social media</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                                <i class="fab fa-dribbble"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-card border border-border rounded-xl p-8">
+                    <form class="space-y-6" data-implementation="Should include form validation and submission handling">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input 
+                                    type="text" 
+                                    class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" 
+                                    placeholder="John"
+                                    data-mock="true"
+                                />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input 
+                                    type="text" 
+                                    class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" 
+                                    placeholder="Doe"
+                                    data-mock="true"
+                                />
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input 
+                                type="email" 
+                                class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" 
+                                placeholder="john@example.com"
+                                data-mock="true"
+                            />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <select class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                                <option>Web Development</option>
+                                <option>Mobile App Development</option>
+                                <option>UI/UX Design</option>
+                                <option>Graphic Design</option>
+                                <option>IT Consultancy</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea 
+                                rows="4" 
+                                class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none" 
+                                placeholder="Tell me about your project..."
+                                data-mock="true"
+                            ></textarea>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-semibold hover:from-primary/90 hover:to-secondary/90 transition-all transform hover:scale-105"
+                        >
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: ContactSection -->
+
+    <!-- Footer -->
+    <!-- @COMPONENT: Footer [social links and navigation] -->
+    <footer class="bg-muted/50 border-t border-border py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <h3 class="text-2xl font-bold gradient-text mb-4">Daacad</h3>
+                    <p class="text-muted-foreground mb-6 max-w-md">
+                        Full-Stack Developer & Designer creating innovative digital solutions 
+                        that bridge creativity and functionality.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                            <i class="fab fa-dribbble"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-muted-foreground hover:text-primary transition-colors">About</a></li>
+                        <li><a href="#services" class="text-muted-foreground hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="#projects" class="text-muted-foreground hover:text-primary transition-colors">Projects</a></li>
+                        <li><a href="#contact" class="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Web Development</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Mobile Apps</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">UI/UX Design</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Graphic Design</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">IT Consultancy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-border mt-8 pt-8 text-center">
+                <p class="text-muted-foreground">
+                    © 2024 Daacad. All rights reserved. Built with passion and modern technology.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            const body = document.body;
+            const icon = themeToggle.querySelector('i');
+            
+            // Check for saved theme preference or default to dark mode
+            const currentTheme = localStorage.getItem('theme') || 'dark';
+            if (currentTheme === 'light') {
+                body.classList.add('light');
+                icon.className = 'fas fa-sun';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('light');
+                const isLight = body.classList.contains('light');
+                
+                icon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+                localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            });
+            
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Animated counters
+            function animateCounters() {
+                const counters = document.querySelectorAll('.counter');
+                
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const increment = target / 100;
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        if (current < target) {
+                            current += increment;
+                            counter.textContent = Math.ceil(current);
+                            setTimeout(updateCounter, 30);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            }
+            
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.id === 'achievements') {
+                            animateCounters();
+                        }
+                        
+                        // Add animation classes to visible elements
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe sections for animations
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+            
+            // Skill bar animations
+            function animateSkillBars() {
+                const skillBars = document.querySelectorAll('.skill-progress');
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 500);
+                });
+            }
+            
+            // Trigger skill bar animation when skills section is visible
+            const skillsSection = document.getElementById('skills');
+            if (skillsSection) {
+                const skillsObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateSkillBars();
+                            skillsObserver.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+                
+                skillsObserver.observe(skillsSection);
+            }
+            
+            // Mobile menu toggle (basic implementation)
+            const mobileMenuButton = document.querySelector('button.md\\:hidden');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', () => {
+                    // TODO: Implement mobile menu functionality
+                    console.log('Mobile menu clicked - implement mobile navigation');
+                });
+            }
+            
+            // Form submission handling
+            const contactForm = document.querySelector('form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // TODO: Implement form validation and submission
+                    console.log('Form submitted - implement form handling');
+                    alert('Thank you for your message! I will get back to you soon.');
+                });
+            }
+            
+            // Project upload button
+            const uploadButton = document.querySelector('[data-implementation*="upload"]');
+            if (uploadButton) {
+                uploadButton.addEventListener('click', () => {
+                    // TODO: Implement project upload modal
+                    console.log('Upload project clicked - implement upload functionality');
+                    alert('Project upload feature coming soon!');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
