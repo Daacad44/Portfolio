@@ -1,15 +1,47 @@
 import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import {
-  SiHtml5, SiCss3, SiJavascript, SiReact, SiTypescript, SiTailwindcss,
-  SiNodedotjs, SiExpress, SiPython, SiDjango, SiPhp,
-  SiMysql, SiPostgresql, SiMongodb, SiRedis, SiFirebase,
-  SiFigma, SiAdobexd, SiAdobephotoshop, SiGit, SiWordpress
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiReact,
+  SiTypescript,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiPython,
+  SiDjango,
+  SiPhp,
+  SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiRedis,
+  SiFirebase,
+  SiFigma,
+  SiAdobexd,
+  SiAdobephotoshop,
+  SiGit,
+  SiWordpress,
 } from "react-icons/si";
 import { VscCode } from "react-icons/vsc";
-import { Monitor, Server, Database, Palette } from "lucide-react";
+import { Monitor, Server, Database, Palette, type LucideIcon } from "lucide-react";
+import type { IconType } from "react-icons";
 
-const skillCategories = [
+interface SkillEntry {
+  name: string;
+  level: number;
+  icon: IconType;
+  color: string;
+}
+
+interface SkillCategory {
+  title: string;
+  icon: LucideIcon;
+  gradient: string;
+  skills: SkillEntry[];
+}
+
+const skillCategories: SkillCategory[] = [
   {
     title: "Frontend",
     icon: Monitor,
@@ -62,7 +94,7 @@ const skillCategories = [
   },
 ];
 
-function SkillBar({ skill, animate }: { skill: { name: string; level: number; icon: React.ComponentType; color: string }; animate: boolean }) {
+function SkillBar({ skill, animate }: { skill: SkillEntry; animate: boolean }) {
   const IconComponent = skill.icon;
   return (
     <div>

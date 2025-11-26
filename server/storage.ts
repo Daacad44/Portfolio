@@ -56,6 +56,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/ecommerce-platform",
         category: "Web Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
       {
@@ -68,6 +70,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/fitness-mobile-app",
         category: "Mobile Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
       {
@@ -80,6 +84,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/analytics-dashboard",
         category: "Web Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
       {
@@ -92,6 +98,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/task-management-system",
         category: "Web Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
       {
@@ -104,6 +112,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/food-delivery-app",
         category: "Mobile Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
       {
@@ -116,6 +126,8 @@ export class MemStorage implements IStorage {
         githubUrl: "https://github.com/daacad/portfolio-website-builder",
         category: "Web Development",
         featured: true,
+        projectFiles: [],
+        deploymentUrl: null,
         createdAt: new Date(),
       },
     ];
@@ -211,13 +223,15 @@ export class MemStorage implements IStorage {
 
   async createProject(insertProject: InsertProject): Promise<Project> {
     const id = randomUUID();
-    const project: Project = { 
-      ...insertProject, 
-      id, 
+    const project: Project = {
+      ...insertProject,
+      id,
       liveUrl: insertProject.liveUrl || null,
       githubUrl: insertProject.githubUrl || null,
-      featured: insertProject.featured || false,
-      createdAt: new Date() 
+      deploymentUrl: insertProject.deploymentUrl || null,
+      projectFiles: insertProject.projectFiles || [],
+      featured: insertProject.featured ?? false,
+      createdAt: new Date(),
     };
     this.projects.set(id, project);
     return project;
@@ -362,7 +376,7 @@ export class DatabaseStorage implements IStorage {
 
   async deleteProject(id: string): Promise<boolean> {
     const result = await db.delete(projects).where(eq(projects.id, id));
-    return result.rowCount > 0;
+    return (result?.rowCount ?? 0) > 0;
   }
 
   async createContact(insertContact: InsertContact): Promise<Contact> {

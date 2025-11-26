@@ -5,10 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { ExternalLink, Github } from "lucide-react";
 import type { Project } from "@shared/schema";
 
-export default function ProjectsSection() {
-  
+interface ProjectsSectionProps {
+  isAdminView?: boolean;
+}
+
+export default function ProjectsSection({ isAdminView = false }: ProjectsSectionProps) {
+  const queryEndpoint = isAdminView ? "/api/projects" : "/api/projects/featured";
   const { data: projects, isLoading } = useQuery<Project[]>({
-    queryKey: ["/api/projects/featured"],
+    queryKey: [queryEndpoint],
   });
 
   const openLivePreview = (url: string | null) => {

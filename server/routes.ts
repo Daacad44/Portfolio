@@ -1,8 +1,10 @@
 import type { Express } from "express";
 import express from "express";
-import { createServer, type Server } from "http";
 import multer from "multer";
 import path from "path";
+import fs from "fs/promises";
+import os from "os";
+import { randomUUID } from "crypto";
 import session from "express-session";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
@@ -11,6 +13,7 @@ import { z } from "zod";
 import { pool } from "./db";
 import rateLimit from "express-rate-limit";
 import { gmailService } from "./gmail";
+import { put } from "@vercel/blob";
 
 // Rate limiting for auth endpoints
 const authLimiter = rateLimit({
@@ -61,7 +64,7 @@ const loginSchema = z.object({
 
 // Configure multer for file uploads
 const upload = multer({
-  dest: 'uploads/',
+  storage: multer.memoryStorage(),
   limits: {
     fileSize: 5 * 1024 * 1024, // 5MB limit
   },
@@ -78,7 +81,37 @@ const upload = multer({
   }
 });
 
-export async function registerRoutes(app: Express): Promise<Server> {
+async function saveImageFile(file?: Express.Multer.File): Promise<string> {
+  if (!file) {
+    return "";
+  }
+
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const safeName = file.originalname
+    .toLowerCase()
+    .replace(/[^a-z0-9.]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const uniqueName = `${Date.now()}-${safeName || randomUUID()}`;
+
+  if (token) {
+    const blob = await put(`portfolio/${uniqueName}`, file.buffer, {
+      access: "public",
+      contentType: file.mimetype,
+      token,
+    });
+    return blob.url;
+  }
+
+  const uploadsDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), "uploads")
+    : path.resolve(process.cwd(), "uploads");
+  await fs.mkdir(uploadsDir, { recursive: true });
+  const filePath = path.join(uploadsDir, uniqueName);
+  await fs.writeFile(filePath, file.buffer);
+  return `/uploads/${uniqueName}`;
+}
+
+export async function registerRoutes(app: Express): Promise<void> {
   // Enable trust proxy for accurate rate limiting behind reverse proxies
   app.set('trust proxy', 1);
 
@@ -179,11 +212,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/projects", requireAuth, upload.single('image'), async (req, res) => {
     try {
+      let image = req.body.image || "";
+      if (req.file) {
+        image = await saveImageFile(req.file);
+      }
+
       const data = {
         ...req.body,
         technologies: req.body.technologies ? JSON.parse(req.body.technologies) : [],
         featured: req.body.featured === 'true',
-        image: req.file ? `/uploads/${req.file.filename}` : req.body.image || '',
+        image,
       };
 
       const validatedData = insertProjectSchema.parse(data);
@@ -269,6 +307,4 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Serve uploaded files
   app.use('/uploads', express.static('uploads'));
 
-  const httpServer = createServer(app);
-  return httpServer;
 }
